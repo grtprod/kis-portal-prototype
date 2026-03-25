@@ -28,9 +28,9 @@
             text-transform: uppercase;
         }
 
-        h1 { font-size: 32px; color: var(--kis-navy); font-weight: 700; }
+        h1 { font-size: 28px; color: var(--kis-navy); font-weight: 700; }
+        @media (min-width: 768px) { h1 { font-size: 32px; } }
         
-        /* Updated Button Styles based on footer UI */
         .btn-primary {
             background-color: var(--kis-cyan);
             color: white;
@@ -84,12 +84,13 @@
         .badge-asthma { background: #fee2e2; color: #991b1b; }
         .badge-allergies { background: #ffedd5; color: #9a3412; }
         
-        /* View Toggler */
         .view-switch {
             position: fixed;
             bottom: 20px;
-            right: 20px;
+            left: 50%;
+            transform: translateX(-50%);
             z-index: 1000;
+            width: fit-content;
         }
 
         .kis-header {
@@ -100,105 +101,121 @@
         .kis-footer-navy {
             background-color: var(--kis-navy);
         }
+
+        /* Responsive Table adjustments */
+        .admin-table-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr 1.5fr 0.5fr;
+        }
+        @media (max-width: 767px) {
+            .admin-table-header { display: none; }
+            .admin-table-row { 
+                display: flex; 
+                flex-direction: column; 
+                gap: 8px; 
+                padding: 20px !important;
+            }
+            .admin-table-row > div:before {
+                content: attr(data-label);
+                font-weight: 700;
+                text-transform: uppercase;
+                font-size: 10px;
+                color: #9ca3af;
+                display: block;
+                margin-bottom: 2px;
+            }
+        }
     </style>
 </head>
 <body class="p-0">
 
     <!-- Prototype View Switcher -->
-    <div class="view-switch flex gap-2">
-        <button onclick="switchView('student')" class="bg-gray-800 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">Student View</button>
-        <button onclick="switchView('admin')" class="bg-gray-800 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">Admin View</button>
+    <div class="view-switch flex gap-2 bg-gray-900/80 p-2 rounded-full backdrop-blur-md shadow-2xl">
+        <button onclick="switchView('student')" class="bg-gray-800 text-white px-4 py-2 rounded-full text-xs font-bold transition hover:bg-gray-700">Student View</button>
+        <button onclick="switchView('admin')" class="bg-gray-800 text-white px-4 py-2 rounded-full text-xs font-bold transition hover:bg-gray-700">Admin View</button>
     </div>
 
     <!-- STUDENT PORTAL -->
     <div id="student-view" class="max-w-5xl mx-auto bg-white min-h-screen shadow-2xl overflow-hidden mb-0">
-        <!-- Header Branding (Red from screenshot) -->
-        <div class="kis-header p-8 flex flex-col items-center">
+        <!-- Header Branding -->
+        <div class="kis-header p-6 md:p-8 flex flex-col items-center">
             <div class="text-white text-center">
-                <h2 class="tracking-[0.2em] font-bold text-lg uppercase">Kinabalu International School</h2>
-                <p class="text-xs italic opacity-90 mt-1">Nurturing Global Citizens • Est. 1973</p>
+                <h2 class="tracking-[0.1em] md:tracking-[0.2em] font-bold text-base md:text-lg uppercase">Kinabalu International School</h2>
+                <p class="text-[10px] md:text-xs italic opacity-90 mt-1">Nurturing Global Citizens • Est. 1973</p>
             </div>
         </div>
 
         <div class="p-6 md:p-12">
             
             <!-- STEP 0: LANDING & CHECKLIST -->
-            <div id="step-0" class="step-container active max-w-3xl mx-auto">
+            <div id="step-0" class="step-container active max-w-3xl mx-auto text-center md:text-left">
                 <h1 class="mb-4">Student Enrollment</h1>
-                <p class="text-gray-600 mb-8 leading-relaxed">Welcome. This portal will guide you through the application process for KIS. Please ensure you have digital copies of all mandatory documents listed below.</p>
+                <p class="text-gray-600 mb-8 leading-relaxed">Welcome. This portal will guide you through the application process for KIS. Please ensure you have digital copies of all mandatory documents ready.</p>
                 
-                <div class="grid grid-cols-1 gap-3 mb-10">
+                <div class="grid grid-cols-1 gap-3 mb-10 text-left">
                     <div class="checklist-item shadow-sm">
                         <span class="text-[#E21F26] font-bold">01.</span>
-                        <p class="text-sm font-medium">Official copy of previous 2 years' school reports (with English translations).</p>
+                        <p class="text-sm font-medium">Previous 2 years' school reports.</p>
                     </div>
                     <div class="checklist-item shadow-sm">
                         <span class="text-[#E21F26] font-bold">02.</span>
-                        <p class="text-sm font-medium">Student's birth certificate and identity card/passport.</p>
+                        <p class="text-sm font-medium">Birth certificate and passport.</p>
                     </div>
                     <div class="checklist-item shadow-sm">
                         <span class="text-[#E21F26] font-bold">03.</span>
-                        <p class="text-sm font-medium">Recent color passport-size photograph of the child and parents.</p>
+                        <p class="text-sm font-medium">Passport-size photos.</p>
                     </div>
                     <div class="checklist-item shadow-sm">
                         <span class="text-[#E21F26] font-bold">04.</span>
-                        <p class="text-sm font-medium">Confidential Reference contact details from the current Head of School.</p>
+                        <p class="text-sm font-medium">Head of School reference details.</p>
                     </div>
                 </div>
 
-                <div class="bg-blue-50 p-5 border border-blue-100 rounded-xl mb-10 flex gap-4 items-center">
+                <div class="bg-blue-50 p-5 border border-blue-100 rounded-xl mb-10 flex gap-4 items-center text-left">
                     <div class="text-2xl">ℹ️</div>
-                    <p class="text-sm text-blue-900"><strong>Admissions Note:</strong> Application fees are non-refundable. Please refer to the current Fees and Policies document for details.</p>
+                    <p class="text-sm text-blue-900 leading-tight"><strong>Admissions Note:</strong> Application fees are non-refundable.</p>
                 </div>
 
-                <button onclick="nextStep(1)" class="btn-primary px-10 py-4 rounded-lg font-bold text-lg shadow-lg">Start Application Process</button>
+                <button onclick="nextStep(1)" class="btn-primary px-10 py-4 rounded-lg font-bold text-lg shadow-lg w-full md:w-auto">Start Application Process</button>
             </div>
 
             <!-- STEP 1: PERSONAL INFORMATION -->
             <div id="step-1" class="step-container">
-                <h2 class="text-2xl mb-8 text-[#0D2A5B] font-bold border-l-8 border-[#E21F26] pl-4 uppercase tracking-tight">1. Student Profile</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <h2 class="text-xl md:text-2xl mb-8 text-[#0D2A5B] font-bold border-l-8 border-[#E21F26] pl-4 uppercase tracking-tight">1. Student Profile</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                     <div class="col-span-full">
-                        <label class="font-bold text-gray-700">Legal Name of Child</label>
-                        <input type="text" class="input-field border-gray-300" placeholder="Full name as it appears on Passport/NRIC">
+                        <label class="font-bold text-gray-700 text-sm">Legal Name of Child</label>
+                        <input type="text" class="input-field border-gray-300" placeholder="Full name as per Passport">
                     </div>
                     <div>
-                        <label class="font-bold text-gray-700">Preferred Name</label>
+                        <label class="font-bold text-gray-700 text-sm">Preferred Name</label>
                         <input type="text" class="input-field">
                     </div>
                     <div>
-                        <label class="font-bold text-gray-700">Date of Birth</label>
+                        <label class="font-bold text-gray-700 text-sm">Date of Birth</label>
                         <input type="date" class="input-field">
                     </div>
                     <div>
-                        <label class="font-bold text-gray-700">Gender</label>
+                        <label class="font-bold text-gray-700 text-sm">Gender</label>
                         <select class="input-field">
                             <option>Male</option>
                             <option>Female</option>
                         </select>
                     </div>
                     <div>
-                        <label class="font-bold text-gray-700">Nationality</label>
-                        <input type="text" class="input-field">
-                    </div>
-                    <div>
-                        <label class="font-bold text-gray-700">Passport / NRIC No.</label>
-                        <input type="text" class="input-field">
-                    </div>
-                    <div>
-                        <label class="font-bold text-gray-700">First Language</label>
+                        <label class="font-bold text-gray-700 text-sm">Nationality</label>
                         <input type="text" class="input-field">
                     </div>
                 </div>
-                <div class="mt-12 flex justify-between border-t pt-8">
-                    <button onclick="nextStep(0)" class="px-8 py-3 font-bold text-gray-500 hover:text-navy">Back</button>
-                    <button onclick="nextStep(2)" class="btn-primary px-10 py-3 rounded-lg font-bold shadow-md">Continue</button>
+                <div class="mt-12 flex flex-col md:flex-row justify-between border-t pt-8 gap-4">
+                    <button onclick="nextStep(0)" class="px-8 py-3 font-bold text-gray-500 hover:text-navy order-2 md:order-1">Back</button>
+                    <button onclick="nextStep(2)" class="btn-primary px-10 py-3 rounded-lg font-bold shadow-md order-1 md:order-2">Continue</button>
                 </div>
             </div>
 
             <!-- STEP 2: EDUCATION -->
             <div id="step-2" class="step-container">
-                <h2 class="text-2xl mb-8 text-[#0D2A5B] font-bold border-l-8 border-[#E21F26] pl-4 uppercase tracking-tight">2. Education & Languages</h2>
+                <h2 class="text-xl md:text-2xl mb-8 text-[#0D2A5B] font-bold border-l-8 border-[#E21F26] pl-4 uppercase tracking-tight">2. Education & Languages</h2>
                 
                 <div class="mb-10">
                     <label class="font-bold block mb-4">Previous School Details</label>
@@ -218,9 +235,9 @@
                     </div>
                 </div>
 
-                <div class="bg-navy p-8 rounded-xl text-white kis-footer-navy">
+                <div class="bg-navy p-6 md:p-8 rounded-xl text-white kis-footer-navy">
                     <h3 class="text-lg font-bold mb-4 text-[#00AEEF]">Modern Foreign Language (Y3-Y11)</h3>
-                    <div class="flex flex-wrap gap-8">
+                    <div class="flex flex-col md:flex-row gap-4 md:gap-8">
                         <label class="flex items-center gap-3 cursor-pointer">
                             <input type="radio" name="mfl" class="w-5 h-5 accent-cyan"> 
                             <span>French</span>
@@ -229,125 +246,111 @@
                             <input type="radio" name="mfl" class="w-5 h-5 accent-cyan"> 
                             <span>Mandarin</span>
                         </label>
-                        <label class="flex items-center gap-3 cursor-pointer">
-                            <input type="radio" name="mfl" class="w-5 h-5 accent-cyan"> 
-                            <span>EAL / SEN Exemption</span>
-                        </label>
                     </div>
                 </div>
 
-                <div class="mt-12 flex justify-between border-t pt-8">
-                    <button onclick="nextStep(1)" class="px-8 py-3 font-bold text-gray-500">Back</button>
-                    <button onclick="nextStep(3)" class="btn-primary px-10 py-3 rounded-lg font-bold shadow-md">Continue</button>
+                <div class="mt-12 flex flex-col md:flex-row justify-between border-t pt-8 gap-4">
+                    <button onclick="nextStep(1)" class="px-8 py-3 font-bold text-gray-500 order-2 md:order-1">Back</button>
+                    <button onclick="nextStep(3)" class="btn-primary px-10 py-3 rounded-lg font-bold shadow-md order-1 md:order-2">Continue</button>
                 </div>
             </div>
 
             <!-- STEP 3: A-LEVELS -->
             <div id="step-3" class="step-container">
-                <h2 class="text-2xl mb-4 text-[#0D2A5B] font-bold border-l-8 border-[#E21F26] pl-4 uppercase tracking-tight">3. A-Level Selection</h2>
-                <p class="text-sm text-gray-600 mb-8">Applicable for Year 12 & 13 applicants only. Choose <strong>one</strong> subject per block.</p>
+                <h2 class="text-xl md:text-2xl mb-4 text-[#0D2A5B] font-bold border-l-8 border-[#E21F26] pl-4 uppercase tracking-tight">3. A-Level Selection</h2>
+                <p class="text-sm text-gray-600 mb-8 italic">Choose one subject per block.</p>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                    <div class="border-2 border-gray-100 p-6 rounded-xl hover:border-cyan transition">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-12">
+                    <div class="border-2 border-gray-100 p-6 rounded-xl">
                         <p class="font-bold text-navy mb-4 pb-2 border-b border-gray-100 flex justify-between">
                             <span>Block A</span>
-                            <span class="text-xs text-gold uppercase tracking-widest">Select One</span>
                         </p>
                         <div class="space-y-3">
                             <label class="flex items-center gap-3 text-sm"><input type="radio" name="bA" class="w-4 h-4"> Art & Design</label>
                             <label class="flex items-center gap-3 text-sm"><input type="radio" name="bA" class="w-4 h-4"> Chemistry</label>
-                            <label class="flex items-center gap-3 text-sm"><input type="radio" name="bA" class="w-4 h-4"> Geography</label>
-                            <label class="flex items-center gap-3 text-sm"><input type="radio" name="bA" class="w-4 h-4"> Psychology</label>
                         </div>
                     </div>
-                    <div class="border-2 border-gray-100 p-6 rounded-xl hover:border-cyan transition">
+                    <div class="border-2 border-gray-100 p-6 rounded-xl">
                         <p class="font-bold text-navy mb-4 pb-2 border-b border-gray-100 flex justify-between">
                             <span>Block B</span>
-                            <span class="text-xs text-gold uppercase tracking-widest">Select One</span>
                         </p>
                         <div class="space-y-3">
                             <label class="flex items-center gap-3 text-sm"><input type="radio" name="bB" class="w-4 h-4"> Biology</label>
                             <label class="flex items-center gap-3 text-sm"><input type="radio" name="bB" class="w-4 h-4"> Business</label>
-                            <label class="flex items-center gap-3 text-sm"><input type="radio" name="bB" class="w-4 h-4"> Mathematics</label>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-12 flex justify-between border-t pt-8">
-                    <button onclick="nextStep(2)" class="px-8 py-3 font-bold text-gray-500">Back</button>
-                    <button onclick="nextStep(4)" class="btn-primary px-10 py-3 rounded-lg font-bold shadow-md">Final Steps</button>
+                <div class="mt-12 flex flex-col md:flex-row justify-between border-t pt-8 gap-4">
+                    <button onclick="nextStep(2)" class="px-8 py-3 font-bold text-gray-500 order-2 md:order-1">Back</button>
+                    <button onclick="nextStep(4)" class="btn-primary px-10 py-3 rounded-lg font-bold shadow-md order-1 md:order-2">Final Steps</button>
                 </div>
             </div>
 
             <!-- STEP 4: FINAL SUBMISSION -->
             <div id="step-4" class="step-container max-w-2xl mx-auto">
                 <div class="text-center mb-10">
-                    <h2 class="text-3xl font-bold text-navy mb-2">Final Declaration</h2>
-                    <p class="text-gray-500">Please review and sign to complete your application.</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-navy mb-2">Final Declaration</h2>
+                    <p class="text-gray-500 text-sm">Please review and sign to complete your application.</p>
                 </div>
 
                 <div class="space-y-6">
-                    <div class="bg-gray-50 p-6 rounded-xl">
-                        <label class="font-bold block mb-4">Medical Alerts</label>
+                    <div class="bg-gray-50 p-6 rounded-xl border">
+                        <label class="font-bold block mb-4 text-sm uppercase">Medical Alerts</label>
                         <textarea class="input-field" rows="3" placeholder="List any allergies or medical conditions..."></textarea>
                     </div>
 
                     <div class="space-y-4">
                         <label class="flex items-start gap-4 p-4 border rounded-xl hover:bg-red-50 transition cursor-pointer">
                             <input type="checkbox" class="mt-1 w-5 h-5 accent-red">
-                            <span class="text-sm">I declare all information is true and acknowledge that incorrect info may invalidate enrolment.</span>
+                            <span class="text-sm">I declare all information is true.</span>
                         </label>
                         <label class="flex items-start gap-4 p-4 border rounded-xl hover:bg-red-50 transition cursor-pointer">
                             <input type="checkbox" class="mt-1 w-5 h-5 accent-red">
-                            <span class="text-sm">I agree to adhere to the school's one-to-one device policy (Laptop for Y5-Y13).</span>
+                            <span class="text-sm">I agree to the device policy (Laptop).</span>
                         </label>
                     </div>
                 </div>
 
-                <div class="mt-12 flex justify-between items-center">
+                <div class="mt-12 flex flex-col gap-4">
+                    <button onclick="submitApplication()" class="btn-submit px-12 py-4 rounded-xl font-bold text-lg md:text-xl shadow-xl hover:scale-105 active:scale-95 transition w-full">Submit Application</button>
                     <button onclick="nextStep(3)" class="px-8 py-3 font-bold text-gray-500">Back</button>
-                    <button onclick="submitApplication()" class="btn-submit px-12 py-4 rounded-xl font-bold text-xl shadow-xl hover:scale-105 active:scale-95 transition">Submit Application</button>
                 </div>
             </div>
         </div>
 
-        <!-- Footer Navy (From Screenshot) -->
-        <div class="kis-footer-navy p-10 text-white text-center">
-            <div class="flex justify-center gap-6 mb-6 opacity-60">
-                <span class="text-xs uppercase tracking-widest">CIS Accredited</span>
-                <span class="text-xs uppercase tracking-widest">Cambridge International</span>
-                <span class="text-xs uppercase tracking-widest">AIMS Member</span>
-            </div>
-            <p class="text-xs opacity-50">Copyright © 2026 Kinabalu International School. All rights Reserved.</p>
+        <!-- Footer -->
+        <div class="kis-footer-navy p-8 md:p-10 text-white text-center">
+            <p class="text-[10px] opacity-50 uppercase tracking-widest">Copyright © 2026 Kinabalu International School</p>
         </div>
     </div>
 
     <!-- ADMIN VIEW -->
-    <div id="admin-view" class="hidden max-w-6xl mx-auto py-10">
-        <div class="flex justify-between items-center mb-10">
-            <h1 class="border-b-4 border-gold pb-2">Registrar Dashboard</h1>
-            <div class="text-navy font-bold text-sm bg-white px-4 py-2 rounded-full shadow-sm">Welcome, Admin User</div>
+    <div id="admin-view" class="hidden max-w-6xl mx-auto py-6 md:py-10 px-4 md:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <h1 class="border-b-4 border-gold pb-2 uppercase tracking-tight text-xl md:text-2xl">Registrar Dashboard</h1>
+            <div class="text-navy font-bold text-xs bg-white px-4 py-2 rounded-full shadow-sm border">Welcome, Admin User</div>
         </div>
         
         <!-- Stats Row -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <div class="bg-white p-8 rounded-2xl shadow-sm border-b-4 border-navy">
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Inquiries</p>
-                <p class="text-6xl font-bold text-navy" style="font-family: 'Montserrat';">24</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mb-8 md:mb-12">
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border-b-4 border-navy">
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Inquiries</p>
+                <p class="text-4xl md:text-6xl font-bold text-navy" style="font-family: 'Montserrat';">24</p>
             </div>
-            <div class="bg-white p-8 rounded-2xl shadow-sm border-b-4 border-cyan">
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Under Review</p>
-                <p class="text-6xl font-bold text-cyan" style="font-family: 'Montserrat';">08</p>
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border-b-4 border-cyan">
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Under Review</p>
+                <p class="text-4xl md:text-6xl font-bold text-cyan" style="font-family: 'Montserrat';">08</p>
             </div>
-            <div class="bg-white p-8 rounded-2xl shadow-sm border-b-4 border-red-500">
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Approved</p>
-                <p class="text-6xl font-bold text-[#E21F26]" style="font-family: 'Montserrat';">15</p>
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border-b-4 border-red-500">
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Approved</p>
+                <p class="text-4xl md:text-6xl font-bold text-[#E21F26]" style="font-family: 'Montserrat';">15</p>
             </div>
         </div>
 
         <!-- Admissions Table -->
-        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
-            <div class="kis-footer-navy text-white p-5 grid grid-cols-5 font-bold text-xs uppercase tracking-[0.2em]">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border">
+            <div class="kis-footer-navy admin-table-header text-white p-5 admin-table-grid font-bold text-[10px] uppercase tracking-widest">
                 <div>Date Applied</div>
                 <div>Applicant Name</div>
                 <div>Grade</div>
@@ -355,23 +358,43 @@
                 <div class="text-center">Action</div>
             </div>
             
-            <div class="divide-y divide-gray-100">
-                <div class="p-6 grid grid-cols-5 items-center hover:bg-gray-50 transition">
-                    <div class="text-sm text-gray-400">25 Mar 2026</div>
-                    <div class="font-bold text-navy tracking-tight">ARRIF BIN SULAIMAN</div>
-                    <div class="font-medium">Year 7</div>
-                    <div><span class="badge-asthma text-[10px] px-4 py-1.5 rounded-full font-bold uppercase tracking-wider">Asthma</span></div>
-                    <div class="text-center"><button class="text-cyan hover:scale-125 transition">👁️</button></div>
+            <div class="divide-y">
+                <!-- Row 1 -->
+                <div class="p-4 md:p-6 admin-table-grid admin-table-row items-center hover:bg-gray-50 transition">
+                    <div data-label="Date Applied" class="text-xs text-gray-400 font-medium">25 Mar 2026</div>
+                    <div data-label="Applicant Name" class="font-bold text-navy tracking-tight text-sm md:text-base">ARRIF BIN SULAIMAN</div>
+                    <div data-label="Grade" class="text-sm font-semibold text-gray-600">Year 7</div>
+                    <div data-label="Medical Alert">
+                        <span class="badge-asthma text-[9px] px-3 py-1 rounded-full font-bold uppercase border border-red-200">Asthma</span>
+                    </div>
+                    <div data-label="Action" class="text-center md:text-center mt-2 md:mt-0">
+                        <button class="bg-gray-100 hover:bg-gray-200 p-2 rounded-full transition">👁️</button>
+                    </div>
                 </div>
                 
-                <div class="p-6 grid grid-cols-5 items-center hover:bg-gray-50 transition">
-                    <div class="text-sm text-gray-400">24 Mar 2026</div>
-                    <div class="font-bold text-navy tracking-tight">CHLOE THOMPSON</div>
-                    <div class="font-medium">Year 1</div>
-                    <div><span class="badge-allergies text-[10px] px-4 py-1.5 rounded-full font-bold uppercase tracking-wider">Allergies</span></div>
-                    <div class="text-center"><button class="text-cyan hover:scale-125 transition">👁️</button></div>
+                <!-- Row 2 -->
+                <div class="p-4 md:p-6 admin-table-grid admin-table-row items-center hover:bg-gray-50 transition">
+                    <div data-label="Date Applied" class="text-xs text-gray-400 font-medium">24 Mar 2026</div>
+                    <div data-label="Applicant Name" class="font-bold text-navy tracking-tight text-sm md:text-base">CHLOE THOMPSON</div>
+                    <div data-label="Grade" class="text-sm font-semibold text-gray-600">Year 1</div>
+                    <div data-label="Medical Alert">
+                        <span class="badge-allergies text-[9px] px-3 py-1 rounded-full font-bold uppercase border border-orange-200">Allergies</span>
+                    </div>
+                    <div data-label="Action" class="text-center md:text-center mt-2 md:mt-0">
+                        <button class="bg-gray-100 hover:bg-gray-200 p-2 rounded-full transition">👁️</button>
+                    </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Thank You Modal Overlay -->
+    <div id="thank-you-overlay" class="hidden fixed inset-0 bg-navy bg-opacity-95 flex items-center justify-center z-[2000] p-4 backdrop-blur-sm">
+        <div class="bg-white p-8 md:p-12 rounded-3xl max-w-md w-full text-center shadow-2xl border-b-8 border-gold">
+            <div class="text-6xl md:text-7xl mb-6">📬</div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-4 text-navy uppercase tracking-tighter">Application Sent</h3>
+            <p class="text-gray-600 mb-8 leading-relaxed text-sm md:text-base">Thank you for your interest in Kinabalu International School. Your application has been logged as <strong>#KIS-2026-991</strong>.</p>
+            <button onclick="resetApplication()" class="btn-primary px-12 py-4 rounded-xl font-bold shadow-lg w-full uppercase tracking-widest text-sm hover:scale-105 transition active:scale-95">Start Again</button>
         </div>
     </div>
 
@@ -387,7 +410,10 @@
         function switchView(view) {
             const studentView = document.getElementById('student-view');
             const adminView = document.getElementById('admin-view');
+            const overlay = document.getElementById('thank-you-overlay');
             
+            overlay.classList.add('hidden'); // Close modal if open
+
             if(view === 'student') {
                 studentView.classList.remove('hidden');
                 adminView.classList.add('hidden');
@@ -395,22 +421,22 @@
             } else {
                 studentView.classList.add('hidden');
                 adminView.classList.remove('hidden');
-                document.body.style.backgroundColor = '#f1f5f9';
+                document.body.style.backgroundColor = '#f4f4f4';
             }
         }
 
         function submitApplication() {
-            const overlay = document.createElement('div');
-            overlay.className = "fixed inset-0 bg-navy bg-opacity-90 flex items-center justify-center z-50 p-4";
-            overlay.innerHTML = `
-                <div class="bg-white p-12 rounded-3xl max-w-md text-center shadow-2xl border-b-8 border-gold">
-                    <div class="text-7xl mb-6">📬</div>
-                    <h3 class="text-3xl font-bold mb-4 text-navy">Application Sent</h3>
-                    <p class="text-gray-600 mb-8 leading-relaxed">Thank you for your interest in Kinabalu International School. Your application has been logged as <strong>#KIS-2026-991</strong>.</p>
-                    <button onclick="location.reload()" class="btn-primary px-12 py-3 rounded-xl font-bold shadow-lg">Back to Home</button>
-                </div>
-            `;
-            document.body.appendChild(overlay);
+            document.getElementById('thank-you-overlay').classList.remove('hidden');
+        }
+
+        function resetApplication() {
+            document.getElementById('thank-you-overlay').classList.add('hidden');
+            // Reset all inputs
+            document.querySelectorAll('input, select, textarea').forEach(el => {
+                if(el.type === 'radio' || el.type === 'checkbox') el.checked = false;
+                else el.value = '';
+            });
+            nextStep(0);
         }
     </script>
 </body>
